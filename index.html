@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Беременность — дневник</title>
+<meta name="theme-color" content="#fb7185" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./icon.svg" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          rose: { 50:'#fff1f3',100:'#ffe1e6',200:'#fecdd6',300:'#fda4b6',400:'#fb7191',500:'#f43f72',600:'#e11d5e' },
+        },
+        fontFamily: { sans: ['Inter','system-ui','sans-serif'] }
+      }
+    }
+  }
+</script>
+<style>
+  html,body,#root{height:100%;}
+  body{
+    background: linear-gradient(180deg,#fff7f8 0%, #fdf2f4 40%, #fdf2f4 100%);
+    font-family: Inter, system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::-webkit-scrollbar{width:6px;height:6px}
+  ::-webkit-scrollbar-thumb{background:#fecdd6;border-radius:8px}
+  .safe-bottom{padding-bottom:env(safe-area-inset-bottom)}
+  .no-scrollbar::-webkit-scrollbar{display:none}
+  .tab-active{color:#e11d5e;}
+  @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(244,63,114,.45)}100%{box-shadow:0 0 0 18px rgba(244,63,114,0)}}
+  .pulse-ring{animation:pulseRing 1.6s ease-out infinite;}
+  .fade-in{animation:fadeIn .25s ease both}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "lucide-react": "https://esm.sh/lucide-react@0.469.0?external=react"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script type="text/babel" data-type="module" data-presets="react" src="./app.jsx"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
